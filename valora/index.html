@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lupa da Bolsa: ações e FIIs em português claro</title>
-<meta name="description" content="App Android de cotações de ações e FIIs com fórmulas clássicas e a conta à mostra, as carteiras dos grandes fundos pela CVM e 12 aparências. Sem login. Feito em Salvador-BA.">
+<meta name="description" content="App Android de cotações de ações e FIIs com fórmulas clássicas e a conta à mostra, as carteiras dos grandes fundos pela CVM e 13 aparências. Sem login. Feito em Salvador-BA.">
 <link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/icone-180.png">
 <meta property="og:title" content="Lupa da Bolsa: veja de perto antes de decidir">
 <meta property="og:description" content="Cotações de ações e FIIs, fórmulas clássicas com a conta à mostra e o que os grandes fundos têm na carteira.">
@@ -173,20 +173,40 @@ nav .btn{min-height:40px;padding:0 16px;background:var(--am);color:#0A2C6B;font-
 </section>
 
 <style>
-.vis .topo{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chips span{border:1px solid var(--lin);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14.5px}
-.chips span.g{border-color:var(--am2)}
-.foto{border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(15,61,145,.25);display:block;width:100%}
+.vis .topo{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.seletor{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.seletor button{font:600 15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--lin);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.seletor button:hover{border-color:var(--az)}
+.seletor button[aria-selected=true]{background:var(--oc);border-color:var(--oc);color:#fff}
+.seletor small{font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;background:light-dark(#EEF3FA,#1A2740);color:var(--mut)}
+.seletor small.nova{background:var(--am);color:#0A2C6B}
+.seletor button[aria-selected=true] small{background:rgba(255,255,255,.18);color:#fff}
+.seletor button[aria-selected=true] small.nova{background:var(--am);color:#0A2C6B}
+.painel{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:40px;align-items:center}
+.painel h3{font:800 clamp(26px,3vw,36px)/1.1 'Inter Tight',Inter,sans-serif;margin:0 0 12px}
+.painel .desc{color:var(--mut);font-size:17px;margin:0 0 16px}
+.painel ul{margin:0;padding-left:20px;color:var(--ink);font-size:16px}
+.painel li{margin-bottom:6px}
+.painel .preco{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;color:var(--mut)}
+.telas3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.telas3 figure{margin:0}
+.telas3 .cel{border-radius:30px;padding:7px;background:#0B1220;box-shadow:0 24px 50px -18px rgba(15,61,145,.45)}
+.telas3 img{display:block;width:100%;height:auto;aspect-ratio:392/850;border-radius:24px;background:var(--lin)}
+.telas3 figcaption{text-align:center;font-size:14.5px;font-weight:600;color:var(--mut);margin-top:10px}
+@media(max-width:700px){.seletor{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:0 20px 8px}.seletor button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}}
+@media(max-width:900px){.painel{grid-template-columns:minmax(0,1fr)}.telas3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.telas3 figure{flex:0 0 62%;scroll-snap-align:start}}
 </style>
 <section class="sec vis" id="visuais">
   <div class="w">
     <div class="topo rev">
-      <div><h2>12 aparências. O mesmo mercado.</h2>
-      <p class="sub" style="margin-bottom:0">Do clássico ao punk: jornal, certificado, caderno, metrô, mapa topográfico, terminal… Oceano e Âmbar e o modo escuro são grátis; os outros fazem parte do Lupa Premium.</p></div>
+      <div><h2>13 aparências. O mesmo mercado.</h2>
+      <p class="sub" style="margin-bottom:0">Toque no nome de uma aparência para ver as telas Hoje, Ativo e Carteira nela. Oceano e Âmbar e o modo escuro são grátis; as outras fazem parte do Lupa Premium.</p></div>
     </div>
-    <img class="foto rev" src="img/aparencias.jpg" alt="As 12 aparências do app lado a lado: Oceano e Âmbar, Neobrutalismo, Suíço Extremo, Mapa e Cartografia, Zine Punk, Terminal Financeiro, Jornal Econômico, Certificado de Ações, Caderno do Professor, Sinalização Urbana, Documento Oficial e Modo escuro" loading="lazy">
-    <div class="chips rev"><span class="g">Oceano e Âmbar · grátis</span><span class="g">Modo escuro · grátis</span><span>Neobrutalismo</span><span>Suíço Extremo</span><span>Mapa e Cartografia</span><span>Zine Punk</span><span>Terminal Financeiro</span><span>Jornal Econômico</span><span>Certificado de Ações</span><span>Caderno do Professor</span><span>Sinalização Urbana</span><span>Documento Oficial</span></div>
+    <div class="seletor rev" role="tablist" aria-label="Aparências do app" id="seletor"></div>
+    <div class="painel" role="tabpanel" id="painel" aria-live="polite">
+      <div><h3 id="apNome"></h3><p class="desc" id="apDesc"></p><ul id="apIdeias"></ul><span class="preco" id="apPreco"></span></div>
+      <div class="telas3" id="apTelas"></div>
+    </div>
   </div>
 </section>
 
@@ -412,6 +432,57 @@ Promise.allSettled([
   pintaFita();
 });
 }
+
+// ---------- Aparências: um botão por visual; só as telas do escolhido aparecem ----------
+(function(){
+  const AP = [
+    ['livro','Livro-razão de Omaha','nova','Inspirada no jeito de investir de Warren Buffett: o app vira o bloco de papel verde em que um investidor paciente faz as contas a lápis.',
+      ['Ganho em tinta preta, perda em vermelho e entre parênteses, como num balanço','Cotação do Sr. Mercado: o Ibovespa oscila em volta da média do período','A conta de Graham armada, com a margem de segurança hachurada','Círculo a lápis nas ações que já estão na sua carteira','Carta anual: o ano da carteira contado em forma de carta','Modo escuro próprio, a lâmpada de mesa']],
+    ['oceano','Oceano e Âmbar','grátis','O visual padrão: azul-oceano com toque dourado, cartões claros e tudo fácil de ler.',[]],
+    ['escuro','Modo escuro','grátis','O Oceano e Âmbar à noite: fundo preto de verdade, que descansa os olhos e economiza bateria em telas OLED.',[]],
+    ['neo','Neobrutalismo','','Cores chapadas e alegres, contorno preto grosso e sombra dura.',[]],
+    ['suico','Suíço Extremo','','Tipografia gigante: preto, branco e um vermelho.',[]],
+    ['mapa','Mapa e Cartografia','','Carta topográfica: a carteira vira um mapa de relevo e o preço navega até o farol.',[]],
+    ['zine','Zine Punk','','Colagem xerox: letras recortadas, papel rasgado, fita adesiva e rosa-choque.',[]],
+    ['terminal','Terminal Financeiro','','Tela de fósforo âmbar, tabelas densas e teclas de função.',[]],
+    ['jornal','Jornal Econômico','','Editorial de jornal: manchetes em serifa, fios, colunas e tabelas de cotações.',[]],
+    ['certificado','Certificado de Ações','','Papel creme, azul-marinho, ouro e guilhoché de título antigo.',[]],
+    ['caderno','Caderno do Professor','','Papel quadriculado, caneta azul e vermelha, marca-texto e post-it.',[]],
+    ['metro','Sinalização Urbana','','Placas de metrô: cada setor é uma linha e a carteira vira o mapa da rede.',[]],
+    ['documento','Documento Oficial','','Cada tela vira um formulário: boletim, ficha de ativo e declaração de bens.',[]],
+  ];
+  const TELAS = [['hoje','Hoje'],['ativo','Ativo'],['carteira','Carteira']];
+  const sel = document.getElementById('seletor');
+  const btns = AP.map(([id, nome, tag], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'ap-' + id;
+    b.setAttribute('aria-controls', 'painel'); b.setAttribute('aria-selected', 'false'); b.tabIndex = -1;
+    b.innerHTML = nome + (tag ? ` <small class="${tag === 'nova' ? 'nova' : ''}">${tag === 'nova' ? 'Nova' : 'grátis'}</small>` : '');
+    b.addEventListener('click', () => escolher(i, false));
+    sel.appendChild(b);
+    return b;
+  });
+  function escolher(i, foco){
+    const [id, nome, tag, desc, ideias] = AP[i];
+    btns.forEach((b, k) => { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+    if (foco) btns[i].focus();
+    if (foco !== null) sel.scrollTo({left: btns[i].offsetLeft - 20, behavior: 'smooth'});
+    document.getElementById('painel').setAttribute('aria-labelledby', 'ap-' + id);
+    document.getElementById('apNome').textContent = nome;
+    document.getElementById('apDesc').textContent = desc;
+    document.getElementById('apIdeias').innerHTML = ideias.map(t => `<li>${t}</li>`).join('');
+    document.getElementById('apPreco').textContent = tag === 'grátis' ? 'Grátis para todos' : 'Faz parte do Lupa Premium';
+    document.getElementById('apTelas').innerHTML = TELAS.map(([t, rot]) =>
+      `<figure><div class="cel"><img src="img/aparencias/${id}-${t}.jpg" width="392" height="850" alt="Tela ${rot} na aparência ${nome}"></div><figcaption>${rot}</figcaption></figure>`).join('');
+  }
+  sel.addEventListener('keydown', e => {
+    const i = btns.indexOf(document.activeElement); if (i < 0) return;
+    const n = {ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: btns.length - 1}[e.key];
+    if (n === undefined) return;
+    e.preventDefault(); escolher((n + btns.length) % btns.length, true);
+  });
+  escolher(0, null);
+})();
 </script>
 </body>
 </html>
